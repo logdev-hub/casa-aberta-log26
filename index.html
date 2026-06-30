@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operação Logística 360° | Casa Aberta 2026</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --senac-blue: #004B8D;
+      --senac-blue-dark: #002F5F;
+      --senac-orange: #F7941D;
+      --senac-orange-dark: #D97800;
+      --senac-light: #F5F8FB;
+      --senac-green: #2E7D32;
+      --senac-yellow: #FFC107;
+      --senac-gray: #4B5563;
+      --white: #ffffff;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      --radius: 20px;
+    }
+
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--senac-light);
+      color: #1f2937;
+    }
+
+    .topbar {
+      background: var(--senac-blue-dark);
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      background:
+        linear-gradient(120deg, rgba(0, 47, 95, 0.95), rgba(0, 75, 141, 0.92)),
+        radial-gradient(circle at top right, rgba(247, 148, 29, 0.35), transparent 40%);
+      color: var(--white);
+      padding: 70px 0 55px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -80px;
+      width: 260px;
+      height: 260px;
+      background: rgba(247, 148, 29, 0.22);
+      border-radius: 50%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .hero h2 {
+      color: #ffe6c2;
+      font-weight: 600;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+    }
+
+    .btn-senac {
+      background: var(--senac-orange);
+      color: var(--white);
+      border: none;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 12px 22px;
+      transition: 0.25s;
+    }
+
+    .btn-senac:hover {
+      background: var(--senac-orange-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-senac {
+      border: 2px solid var(--senac-orange);
+      color: var(--senac-orange);
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 10px 20px;
+    }
+
+    .btn-outline-senac:hover {
+      background: var(--senac-orange);
+      color: var(--white);
+    }
+
+    .section-title {
+      color: var(--senac-blue-dark);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--senac-gray);
+      max-width: 850px;
+    }
+
+    .info-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      height: 100%;
+      border-top: 6px solid var(--senac-orange);
+    }
+
+    .mini-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+      height: 100%;
+      border: 1px solid rgba(0, 75, 141, 0.08);
+    }
+
+    .mini-card h5 {
+      color: var(--senac-blue-dark);
+      font-weight: 800;
+    }
+
+    .station-card {
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10);
+      overflow: hidden;
+      height: 100%;
+      border: 1px solid rgba(0, 75, 141, 0.08);
+      transition: 0.25s;
+    }
+
+    .station-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+    }
+
+    .station-head {
+      background: var(--senac-blue);
+      color: var(--white);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .station-number {
+      background: var(--senac-orange);
+      color: var(--white);
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      flex: 0 0 42px;
+    }
+
+    .station-body {
+      padding: 22px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(247, 148, 29, 0.14);
+      color: var(--senac-orange-dark);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 3px;
+    }
+
+    .circuit-map {
+      background: var(--white);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 3px dashed rgba(0, 75, 141, 0.22);
+    }
+
+    .circuit-step {
+      background: linear-gradient(135deg, var(--senac-blue), var(--senac-blue-dark));
+      color: var(--white);
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 105px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .circuit-step strong {
+      color: #fff1d6;
+    }
+
+    .arrow {
+      font-size: 2rem;
+      color: var(--senac-orange);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #fff7ed, #ffffff);
+      border-left: 7px solid var(--senac-orange);
+      padding: 22px;
+      border-radius: 16px;
+    }
+
+    .ods-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      height: 100%;
+      border-left: 6px solid var(--senac-green);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .role-pill {
+      background: var(--senac-blue);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 14px 16px;
+      height: 100%;
+      font-weight: 700;
+    }
+
+    .table thead th {
+      background: var(--senac-blue-dark);
+      color: white;
+    }
+
+    .check-item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(0, 75, 141, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress {
+      height: 18px;
+      border-radius: 999px;
+    }
+
+    .footer {
+      background: var(--senac-blue-dark);
+      color: var(--white);
+      padding: 32px 0;
+      margin-top: 60px;
+    }
+
+    .floating-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--senac-orange);
+      color: var(--white);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      display: none;
+      place-items: center;
+      font-size: 1.4rem;
+      z-index: 99;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 768px) {
+      .arrow {
+        transform: rotate(90deg);
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      .info-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar py-2">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><strong>Senac SP | Casa Aberta 2026</strong></span>
+      <span>📅 28 de agosto | 🕙 10h às 16h | 📍 Sala Multiuso</span>
+    </div>
+  </div>
+
+  <header class="hero" id="topo">
+    <div class="container position-relative">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <div class="hero-badge">🚚 Gestão e Negócios em ação</div>
+          <h1>Operação Logística 360°</h1>
+          <h2 class="mt-3">Do estoque ao território sustentável com tecnologia, qualidade e responsabilidade.</h2>
+          <p class="lead mt-4">
+            Uma experiência interativa em circuito único, organizada em uma sala ampla,
+            para apresentar a logística de forma prática, visual e conectada aos ODSs,
+            à territorialidade e ao mundo do trabalho.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#circuito" class="btn btn-senac">Conhecer o circuito</a>
+            <a href="#planilha" class="btn btn-outline-light">Ver texto para lançamento</a>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="info-card text-dark">
+            <h4 class="fw-bold text-primary-emphasis">🎯 Missão da atividade</h4>
+            <p>
+              O visitante participa de uma operação logística simulada, tomando decisões
+              desde a armazenagem até a entrega, considerando custos, rotas, qualidade,
+              sustentabilidade e impacto no território.
+            </p>
+            <hr>
+            <p class="mb-1"><strong>Formato:</strong> circuito interativo</p>
+            <p class="mb-1"><strong>Espaço:</strong> sala multiuso</p>
+            <p class="mb-0"><strong>Recursos:</strong> Arduino, maquete, papelaria e materiais recicláveis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="mini-card">
+              <h5>🌱 Sustentabilidade</h5>
+              <p>
+                A atividade conecta logística reversa, reciclagem, redução de desperdícios,
+                ESG e ODSs.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="mini-card">
+              <h5>📍 Territorialidade</h5>
+              <p>
+                As decisões de rota, entrega e distribuição mostram como a logística interfere
+                no território e na vida das pessoas.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="mini-card">
+              <h5>🤖 Tecnologia aplicada</h5>
+              <p>
+                Os kits Arduino simulam localização de produtos, semáforo de qualidade,
+                painéis de docas e alertas operacionais.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white" id="circuito">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">🗺️ Organização da Sala Multiuso</h2>
+          <p class="section-subtitle mx-auto">
+            A proposta considera apenas uma sala ampla, organizada como um circuito contínuo.
+            O visitante entra, recebe uma missão logística e percorre as estações até concluir
+            a operação.
+          </p>
+        </div>
+
+        <div class="circuit-map">
+          <div class="row g-3 align-items-center">
+            <div class="col-lg">
+              <div class="circuit-step">
+                <strong>1. Entrada</strong>
+                Recepção e missão do visitante
+              </div>
+            </div>
+
+            <div class="col-lg-1 arrow">➜</div>
+
+            <div class="col-lg">
+              <div class="circuit-step">
+                <strong>2. Estoque</strong>
+                Localização e picking
+              </div>
+            </div>
+
+            <div class="col-lg-1 arrow">➜</div>
+
+            <div class="col-lg">
+              <div class="circuit-step">
+                <strong>3. Kits</strong>
+                Montagem e padronização
+              </div>
+            </div>
+
+            <div class="col-lg-1 arrow">➜</div>
+
+            <div class="col-lg">
+              <div class="circuit-step">
+                <strong>4. Qualidade</strong>
+                Checklist e semáforo
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 align-items-center mt-3">
+            <div class="col-lg">
+              <div class="circuit-step">
+                <strong>5. Transporte</strong>
+                Maquete, rotas e território
+              </div>
+            </div>
+
+            <div class="col-lg-1 arrow">➜</div>
+
+            <div class="col-lg">
+              <div class="circuit-step">
+                <strong>6. Custos</strong>
+                Cálculo e decisão
+              </div>
+            </div>
+
+            <div class="col-lg-1 arrow">➜</div>
+
+            <div class="col-lg">
+              <div class="circuit-step">
+                <strong>7. ODS & ESG</strong>
+                Logística reversa
+              </div>
+            </div>
+
+            <div class="col-lg-1 arrow">➜</div>
+
+            <div class="col-lg">
+              <div class="circuit-step">
+                <strong>8. Painel final</strong>
+                Registro da aprendizagem
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight-box mt-4">
+          <h5 class="fw-bold">💡 Ideia central do fluxo</h5>
+          <p class="mb-0">
+            A sala deve parecer uma pequena operação logística. O visitante não apenas observa:
+            ele recebe um pedido, localiza produtos, monta um kit, passa pela qualidade,
+            escolhe uma rota na maquete, calcula custos, decide sobre sustentabilidade
+            e registra o que aprendeu ao final.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5" id="estacoes">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">🚦 Estações da Operação Logística 360°</h2>
+          <p class="section-subtitle mx-auto">
+            Cada estação representa uma etapa real do trabalho logístico e deve ser conduzida
+            pelos alunos monitores.
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-md-6 col-xl-4">
+            <div class="station-card">
+              <div class="station-head">
+                <div class="station-number">1</div>
+                <h5 class="mb-0 fw-bold">Recepção da Missão</h5>
+              </div>
+              <div class="station-body">
+                <p>
+                  O visitante recebe uma ordem de pedido e entende o desafio:
+                  fazer o produto sair do estoque e chegar ao cliente com eficiência.
+                </p>
+                <span class="tag">Atendimento</span>
+                <span class="tag">Contextualização</span>
+                <span class="tag">Missão</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="station-card">
+              <div class="station-head">
+                <div class="station-number">2</div>
+                <h5 class="mb-0 fw-bold">Armazenagem Inteligente</h5>
+              </div>
+              <div class="station-body">
+                <p>
+                  O visitante localiza produtos em caixas identificadas por códigos.
+                  LEDs com Arduino podem indicar o endereço correto do item.
+                </p>
+                <span class="tag">Estoque</span>
+                <span class="tag">Picking</span>
+                <span class="tag">Arduino</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="station-card">
+              <div class="station-head">
+                <div class="station-number">3</div>
+                <h5 class="mb-0 fw-bold">Montagem de Kits</h5>
+              </div>
+              <div class="station-body">
+                <p>
+                  Após localizar os itens, o visitante monta um kit conforme uma ficha técnica,
+                  respeitando quantidade, ordem e padrão de embalagem.
+                </p>
+                <span class="tag">Padronização</span>
+                <span class="tag">Separação</span>
+                <span class="tag">Produtividade</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="station-card">
+              <div class="station-head">
+                <div class="station-number">4</div>
+                <h5 class="mb-0 fw-bold">Controle de Qualidade</h5>
+              </div>
+              <div class="station-body">
+                <p>
+                  O pedido passa por checklist. Um semáforo com LEDs pode indicar:
+                  aprovado, atenção ou reprovado.
+                </p>
+                <span class="tag">Checklist</span>
+                <span class="tag">Conferência</span>
+                <span class="tag">Retrabalho</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="station-card">
+              <div class="station-head">
+                <div class="station-number">5</div>
+                <h5 class="mb-0 fw-bold">Transporte e Território</h5>
+              </div>
+              <div class="station-body">
+                <p>
+                  A maquete dos alunos será usada para simular rotas, entregas,
+                  regiões atendidas, tempo, custo e impacto ambiental.
+                </p>
+                <span class="tag">Roteirização</span>
+                <span class="tag">Distribuição</span>
+                <span class="tag">Territorialidade</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="station-card">
+              <div class="station-head">
+                <div class="station-number">6</div>
+                <h5 class="mb-0 fw-bold">Custos Logísticos</h5>
+              </div>
+              <div class="station-body">
+                <p>
+                  O visitante calcula o custo total da operação e percebe como erros,
+                  atrasos e retrabalho afetam o resultado.
+                </p>
+                <span class="tag">Custo</span>
+                <span class="tag">Eficiência</span>
+                <span class="tag">Decisão</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="station-card">
+              <div class="station-head">
+                <div class="station-number">7</div>
+                <h5 class="mb-0 fw-bold">ODS, ESG e Reversa</h5>
+              </div>
+              <div class="station-body">
+                <p>
+                  O visitante decide o destino correto de embalagens, resíduos e produtos,
+                  relacionando a logística aos ODSs.
+                </p>
+                <span class="tag">ODS</span>
+                <span class="tag">ESG</span>
+                <span class="tag">Reciclagem</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-4">
+            <div class="station-card">
+              <div class="station-head">
+                <div class="station-number">8</div>
+                <h5 class="mb-0 fw-bold">Painel Final</h5>
+              </div>
+              <div class="station-body">
+                <p>
+                  Ao final, o visitante registra em post-it ou QR Code:
+                  “O que você aprendeu sobre logística hoje?”
+                </p>
+                <span class="tag">Interação</span>
+                <span class="tag">Feedback</span>
+                <span class="tag">Memória do evento</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-6">
+            <h2 class="section-title">🧮 Simulador rápido de custos</h2>
+            <p class="section-subtitle">
+              Esta funcionalidade pode ser usada na estação de custos para demonstrar
+              que cada decisão logística impacta o resultado da operação.
+            </p>
+
+            <div class="info-card">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Transporte</label>
+                  <input type="number" id="transporte" class="form-control" value="18">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Embalagem</label>
+                  <input type="number" id="embalagem" class="form-control" value="4">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Separação</label>
+                  <input type="number" id="separacao" class="form-control" value="6">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Retrabalho</label>
+                  <input type="number" id="retrabalho" class="form-control" value="12">
+                </div>
+              </div>
+
+              <button class="btn btn-senac mt-4 w-100" onclick="calcularCusto()">
+                Calcular custo total
+              </button>
+
+              <div class="alert alert-primary mt-4 mb-0">
+                <strong>Resultado:</strong>
+                <span id="resultadoCusto">R$ 40,00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <h2 class="section-title">🛣️ Desafio de rota</h2>
+            <p class="section-subtitle">
+              A maquete pode ser usada para apresentar diferentes possibilidades de entrega.
+            </p>
+
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead>
+                  <tr>
+                    <th>Rota</th>
+                    <th>Tempo</th>
+                    <th>Custo</th>
+                    <th>Impacto</th>
+                    <th>Decisão</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Rota A</td>
+                    <td>25 min</td>
+                    <td>R$ 18</td>
+                    <td>Médio</td>
+                    <td>Mais rápida</td>
+                  </tr>
+                  <tr>
+                    <td>Rota B</td>
+                    <td>35 min</td>
+                    <td>R$ 12</td>
+                    <td>Baixo</td>
+                    <td>Mais sustentável</td>
+                  </tr>
+                  <tr>
+                    <td>Rota C</td>
+                    <td>20 min</td>
+                    <td>R$ 25</td>
+                    <td>Alto</td>
+                    <td>Mais cara</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="highlight-box">
+              <h5 class="fw-bold">Pergunta para o visitante</h5>
+              <p class="mb-0">
+                Qual rota você escolheria considerando custo, tempo, impacto ambiental
+                e atendimento ao território? Justifique sua decisão.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">🤖 Uso dos Kits Arduino</h2>
+          <p class="section-subtitle mx-auto">
+            Os recursos tecnológicos podem ser simples, visuais e funcionais, criando impacto
+            para o visitante mesmo sem automações complexas.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="mini-card">
+              <h5>💡 Localização de produto</h5>
+              <p>LEDs indicam a posição correta do item no estoque simbólico.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="mini-card">
+              <h5>🚦 Semáforo de qualidade</h5>
+              <p>LED verde, amarelo e vermelho para aprovado, atenção ou reprovado.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="mini-card">
+              <h5>📦 Painel de docas</h5>
+              <p>LEDs indicam doca livre, ocupada ou com atraso na operação.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="mini-card">
+              <h5>🔔 Alerta de erro</h5>
+              <p>Buzzer pode simular erro de separação ou produto incorreto.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="mini-card">
+              <h5>🔢 Contador de pedidos</h5>
+              <p>Display ou painel manual mostra a quantidade de pedidos concluídos.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="mini-card">
+              <h5>👣 Sensor de presença</h5>
+              <p>Simula a passagem do produto de uma etapa para outra.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h2 class="section-title">👥 Papéis dos alunos monitores</h2>
+            <p class="section-subtitle">
+              Os alunos assumem papéis próximos do mercado de trabalho, conduzindo a experiência
+              e explicando os conceitos ao público.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="role-pill">🧭 Coordenador da operação</div>
+              </div>
+              <div class="col-md-6">
+                <div class="role-pill">📦 Analista de estoque</div>
+              </div>
+              <div class="col-md-6">
+                <div class="role-pill">🛒 Operador de picking</div>
+              </div>
+              <div class="col-md-6">
+                <div class="role-pill">✅ Inspetor de qualidade</div>
+              </div>
+              <div class="col-md-6">
+                <div class="role-pill">🚚 Analista de transporte</div>
+              </div>
+              <div class="col-md-6">
+                <div class="role-pill">💰 Analista de custos</div>
+              </div>
+              <div class="col-md-6">
+                <div class="role-pill">🌱 Analista ESG</div>
+              </div>
+              <div class="col-md-6">
+                <div class="role-pill">📝 Mediador final</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <h2 class="section-title">📋 Checklist de montagem</h2>
+            <p class="section-subtitle">
+              Marque os itens conforme a preparação da atividade avançar.
+            </p>
+
+            <div class="info-card">
+              <div id="checklist">
+                <label class="check-item">
+                  <input type="checkbox" onchange="atualizarProgresso()">
+                  Definir posição das estações na sala
+                </label>
+
+                <label class="check-item">
+                  <input type="checkbox" onchange="atualizarProgresso()">
+                  Separar caixas, etiquetas e materiais de papelaria
+                </label>
+
+                <label class="check-item">
+                  <input type="checkbox" onchange="atualizarProgresso()">
+                  Preparar maquete e rotas de transporte
+                </label>
+
+                <label class="check-item">
+                  <input type="checkbox" onchange="atualizarProgresso()">
+                  Montar semáforo ou LEDs com Arduino
+                </label>
+
+                <label class="check-item">
+                  <input type="checkbox" onchange="atualizarProgresso()">
+                  Imprimir fichas de pedido e checklist de qualidade
+                </label>
+
+                <label class="check-item">
+                  <input type="checkbox" onchange="atualizarProgresso()">
+                  Preparar painel final com post-its ou QR Code
+                </label>
+              </div>
+
+              <div class="mt-4">
+                <div class="d-flex justify-content-between mb-2">
+                  <strong>Progresso</strong>
+                  <strong id="percentual">0%</strong>
+                </div>
+                <div class="progress">
+                  <div id="barraProgresso" class="progress-bar bg-warning" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">🌍 ODSs relacionados</h2>
+          <p class="section-subtitle mx-auto">
+            A atividade fortalece a temática de sustentabilidade ao conectar logística,
+            território, tecnologia, consumo responsável e redução de impactos.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="ods-card">
+              <h5 class="fw-bold">ODS 8</h5>
+              <p>Trabalho decente e crescimento econômico.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="ods-card">
+              <h5 class="fw-bold">ODS 9</h5>
+              <p>Indústria, inovação e infraestrutura.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="ods-card">
+              <h5 class="fw-bold">ODS 11</h5>
+              <p>Cidades e comunidades sustentáveis.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="ods-card">
+              <h5 class="fw-bold">ODS 12</h5>
+              <p>Consumo e produção responsáveis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white" id="recursos">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h2 class="section-title">🧰 Recursos necessários</h2>
+            <ul class="list-group shadow-sm">
+              <li class="list-group-item">Sala multiuso ou sala ampla com circulação interna</li>
+              <li class="list-group-item">Mesas e cadeiras para as estações</li>
+              <li class="list-group-item">Kits Arduino, LEDs, buzzer, jumpers e protoboard</li>
+              <li class="list-group-item">Notebook e extensão elétrica</li>
+              <li class="list-group-item">Maquete logística construída pelos alunos</li>
+              <li class="list-group-item">Caixas de papelão, etiquetas e cartões de pedido</li>
+              <li class="list-group-item">Post-its, canetas, cartolinas, fita adesiva e papel kraft</li>
+              <li class="list-group-item">Materiais recicláveis limpos para triagem</li>
+              <li class="list-group-item">Cartazes de ODS, ESG, custos e rotas</li>
+              <li class="list-group-item">QR Code para avaliação da experiência</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-6">
+            <h2 class="section-title">🧭 Layout sugerido da sala</h2>
+            <div class="info-card">
+              <p>
+                A entrada deve ficar próxima da recepção da missão. Em seguida, as mesas
+                devem formar um fluxo circular ou em “U”, permitindo que o visitante avance
+                naturalmente pelas etapas sem voltar ao início.
+              </p>
+
+              <ol>
+                <li>Entrada e explicação da missão</li>
+                <li>Estoque com caixas e códigos</li>
+                <li>Mesa de montagem dos kits</li>
+                <li>Mesa de qualidade com semáforo Arduino</li>
+                <li>Maquete central para transporte e território</li>
+                <li>Painel de custos e tomada de decisão</li>
+                <li>Espaço ODS, ESG e logística reversa</li>
+                <li>Painel final de participação</li>
+              </ol>
+
+              <div class="alert alert-warning mb-0">
+                <strong>Dica:</strong> usar setas no chão e placas numeradas para orientar
+                o percurso do visitante.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5" id="planilha">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">📄 Texto para lançamento na planilha coletiva</h2>
+          <p class="section-subtitle mx-auto">
+            Sugestão de descrição objetiva para registrar a atividade na gestão coletiva do Casa Aberta.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h4 class="fw-bold text-primary-emphasis">Nome da atividade</h4>
+          <p><strong>Operação Logística 360° — Do estoque ao território sustentável</strong></p>
+
+          <h4 class="fw-bold text-primary-emphasis mt-4">Descrição breve</h4>
+          <p id="textoPlanilha">
+            Atividade interativa em formato de circuito logístico, desenvolvida em uma sala ampla,
+            na qual os visitantes acompanham a jornada de um produto desde a armazenagem até a entrega
+            ao cliente. A proposta envolve localização de produtos, separação de pedidos, montagem de kits,
+            controle de qualidade, transporte, roteirização em maquete, custos logísticos, logística reversa,
+            ODSs, ESG e territorialidade. Serão utilizados kits Arduino, maquete construída pelos alunos,
+            materiais de papelaria, caixas, etiquetas, cartazes, post-its e materiais recicláveis limpos.
+            O objetivo é demonstrar, de forma prática e participativa, como a logística contribui para a
+            eficiência das empresas, para a sustentabilidade e para o desenvolvimento dos territórios.
+          </p>
+
+          <h4 class="fw-bold text-primary-emphasis mt-4">Recursos</h4>
+          <p>
+            Sala multiuso, mesas, cadeiras, kits Arduino, notebook, extensão elétrica, maquete logística,
+            caixas de papelão, etiquetas, materiais de papelaria, cartazes, post-its, QR Code e materiais
+            recicláveis limpos.
+          </p>
+
+          <button class="btn btn-senac" onclick="copiarTexto()">
+            Copiar descrição
+          </button>
+
+          <span id="mensagemCopiado" class="ms-3 fw-bold text-success"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <h4 class="fw-bold">Operação Logística 360°</h4>
+      <p class="mb-1">Casa Aberta 2026 | Gestão e Negócios | Senac SP</p>
+      <p class="mb-0">🚚 Tecnologia • Qualidade • Sustentabilidade • Territorialidade • Inovação</p>
+    </div>
+  </footer>
+
+  <button class="floating-top" id="btnTop" onclick="voltarTopo()">
+    ↑
+  </button>
+
+  <script>
+    function calcularCusto() {
+      const transporte = Number(document.getElementById("transporte").value) || 0;
+      const embalagem = Number(document.getElementById("embalagem").value) || 0;
+      const separacao = Number(document.getElementById("separacao").value) || 0;
+      const retrabalho = Number(document.getElementById("retrabalho").value) || 0;
+
+      const total = transporte + embalagem + separacao + retrabalho;
+
+      document.getElementById("resultadoCusto").textContent =
+        total.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL"
+        });
+    }
+
+    function atualizarProgresso() {
+      const checks = document.querySelectorAll("#checklist input[type='checkbox']");
+      const marcados = document.querySelectorAll("#checklist input[type='checkbox']:checked");
+
+      const percentual = Math.round((marcados.length / checks.length) * 100);
+
+      document.getElementById("percentual").textContent = percentual + "%";
+      document.getElementById("barraProgresso").style.width = percentual + "%";
+
+      const barra = document.getElementById("barraProgresso");
+
+      if (percentual < 40) {
+        barra.className = "progress-bar bg-warning";
+      } else if (percentual < 80) {
+        barra.className = "progress-bar bg-info";
+      } else {
+        barra.className = "progress-bar bg-success";
+      }
+    }
+
+    function copiarTexto() {
+      const texto = document.getElementById("textoPlanilha").innerText;
+
+      navigator.clipboard.writeText(texto).then(() => {
+        const msg = document.getElementById("mensagemCopiado");
+        msg.textContent = "Texto copiado!";
+        setTimeout(() => {
+          msg.textContent = "";
+        }, 2500);
+      });
+    }
+
+    function voltarTopo() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("btnTop");
+      if (window.scrollY > 400) {
+        btn.style.display = "grid";
+      } else {
+        btn.style.display = "none";
+      }
+    });
+
+    calcularCusto();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
